@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Boutik Fashion Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- EKRAN KÒD SEKIRITE -->
+    <div id="pinScreen">
+        <h2>🔒 Sekirite Boutik</h2>
+        <p style="font-size:14px; opacity:0.9;">Antre kòd PIN ou (Pa defo: 1234)</p>
+        <input type="password" id="pinInput" maxlength="6" placeholder="****" inputmode="numeric">
+        <button class="btn" onclick="verifyePin()">Debloke</button>
+        <p id="pinError" style="color:#ffeaa7; font-size:13px; margin-top:8px;"></p>
+    </div>
+
+    <header>
+        <h2 id="titBoutik">👗 Boutik Fashion Pro</h2>
+        <button class="theme-btn" onclick="toggleDarkMode()">🌙 / ☀️</button>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. SEKSIYON LAVANT -->
+        <div id="lavant" class="section active">
+            <div class="card">
+                <h3>🛍️ Ajoute nan Panye Kliyan an</h3>
+                <input type="text" id="searchVann" placeholder="🔍 Chèche yon rad oswa akseswa..." oninput="filtreSelectVann()">
+                <select id="selectPwodwi"></select>
+                <div class="row">
+                    <input type="number" id="kantiteVann" placeholder="Kantite" min="1" value="1">
+                    <button class="btn bg-info" style="margin-top:6px;" onclick="ajouteNanPanye()">+ Mete nan Panye</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🧾 Panye Kliyan an (<span id="nbPanye">0</span>)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Atik</th>
+                            <th>Qté</th>
+                            <th>Pri</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lisPanye"></tbody>
+                </table>
+
+                <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
+                    <div class="row">
+                        <div>
+                            <label style="font-size:12px; color:var(--muted);">Rabè (HTG) :</label>
+                            <input type="number" id="rabeVann" value="0" min="0" oninput="kalkileTotalPanye()">
+                        </div>
+                        <div>
+                            <label style="font-size:12px; color:var(--muted);">Tip Peman :</label>
+                            <select id="tipPeman">
+                                <option value="Kach">Peye Kach</option>
+                                <option value="Kredi">Kredi (Dèt)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input type="text" id="nonKliyan" placeholder="Non kliyan an (egzanp: Marie Rose)">
+                    <h3 style="justify-content:flex-end; font-size:18px; margin-top:10px;">Total : <span id="totalPanye">0</span> HTG</h3>
+                    <button class="btn" onclick="valideLavant()">✅ Valide Lavant lan</button>
+                </div>
+            </div>
+
+            <div class="card" id="bwatResi" style="display:none;">
+                <h3>📲 Dènye Resi a</h3>
+                <pre id="teksResi" style="white-space:pre-wrap; font-size:13px; background:var(--bg); padding:12px; border-radius:10px;"></pre>
+                <button class="btn bg-whatsapp" onclick="voyeWhatsApp()">Voye Resi a sou WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- 2. SEKSIYON ESTÒK -->
+        <div id="estok" class="section">
+            <div class="card">
+                <h3>➕ Ajoute Nouvo Atik</h3>
+                <input type="text" id="nonPwodwi" placeholder="Non atik la (egzanp: Wòb Sware, Jeans)">
+                <div class="row">
+                    <select id="kategoriPwodwi">
+                        <option value="Rad">Rad</option>
+                        <option value="Akseswa">Akseswa</option>
+                        <option value="Soulye">Soulye</option>
+                        <option value="Sak">Sak / Valiz</option>
+                    </select>
+                    <input type="text" id="tayPwodwi" placeholder="Tay (S, M, L, 40)">
+                    <input type="text" id="koulePwodwi" placeholder="Koulè">
+                </div>
+                <div class="row">
+                    <input type="number" id="priAchte" placeholder="Pri achte (HTG)">
+                    <input type="number" id="priVann" placeholder="Pri vann (HTG)">
+                    <input type="number" id="kantiteEstok" placeholder="Kantite">
+                </div>
+                <button class="btn" onclick="ajoutePwodwi()">Anrejistre nan Estòk</button>
+            </div>
+
+            <div class="card">
+                <h3>📦 Lis Estòk (<span id="totalAtikEstok">0</span>)</h3>
+                <input type="text" id="searchEstok" placeholder="🔍 Chèche nan estòk la..." oninput="rafrechiEstok()">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Atik / Detay</th>
+                            <th>Pri</th>
+                            <th>Estòk</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lisEstok"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. SEKSIYON KREDI -->
+        <div id="kredi" class="section">
+            <div class="card">
+                <h3>💳 Kliyan ki Dwe (Kredi)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kliyan & Dat</th>
+                            <th>Rès Dèt</th>
+                            <th>Aksyon</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lisKredi"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4. SEKSIYON DEPANS -->
+        <div id="depans" class="section">
+            <div class="card">
+                <h3>💸 Note yon Depans Boutik la</h3>
+                <input type="text" id="deskripsyonDepans" placeholder="Kisa ou depanse? (egzanp: Sak plastik, Transpò)">
+                <input type="number" id="montanDepans" placeholder="Montan an (HTG)">
+                <button class="btn bg-warning" onclick="ajouteDepans()">Anrejistre Depans lan</button>
+            </div>
+            <div class="card">
+                <h3>📋 Istorik Depans yo</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dat</th>
+                            <th>Deskripsyon</th>
+                            <th>Montan</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lisDepans"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5. SEKSIYON RAPÒ -->
+        <div id="rapo" class="section">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <small>Lajan Kach Antre</small>
+                    <h3 id="statKach" style="color:var(--info);">0 HTG</h3>
+                </div>
+                <div class="stat-box">
+                    <small>Kredi Dehò (Rès)</small>
+                    <h3 id="statKredi" style="color:var(--danger);">0 HTG</h3>
+                </div>
+                <div class="stat-box">
+                    <small>Total Depans</small>
+                    <h3 id="statDepans" style="color:#e17055;">0 HTG</h3>
+                </div>
+                <div class="stat-box">
+                    <small>Benefis Nèt (Pwofi)</small>
+                    <h3 id="statBenefis" style="color:var(--success);">0 HTG</h3>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📊 Istorik Tout Lavant yo</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dat / Kliyan</th>
+                            <th>Total</th>
+                            <th>Benefis</th>
+                            <th>Estati</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lisLavant"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6. SEKSIYON REGLAJ -->
+        <div id="reglaj" class="section">
+            <div class="card">
+                <h3>⚙️ Pèsonalize Boutik la</h3>
+                <label style="font-size:12px; color:var(--muted);">Non Boutik ou a :</label>
+                <input type="text" id="inputNonBoutik" placeholder="Non Boutik la">
+                <label style="font-size:12px; color:var(--muted);">Nouvo Kòd Sekirite (PIN) :</label>
+                <input type="text" id="inputNouvoPin" maxlength="6" placeholder="Nouvo PIN (egzanp: 1234)">
+                <button class="btn" onclick="soveReglaj()">Sove Reglaj yo</button>
+            </div>
+
+            <div class="card">
+                <h3>💾 Sovgad Done (Backup)</h3>
+                <p style="font-size:12px; color:var(--muted);">Kopye kòd sa a pou w sove tout done w yo nan yon nòt pou w pa janm pèdi yo.</p>
+                <button class="btn bg-info" onclick="ekspoteDone()">Jenere Kòd Sovgad la</button>
+                <textarea id="bwatBackup" rows="4" placeholder="Kòd sovgad la ap parèt la a..."></textarea>
+                <button class="btn bg-warning" onclick="enpoteDone()">Restore Done yo</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MENI ANBA EKRAN AN -->
+    <nav class="bottom-nav">
+        <button class="active" onclick="showTab('lavant', this)"><span>🛍️</span>Vann</button>
+        <button onclick="showTab('estok', this)"><span>👗</span>Estòk</button>
