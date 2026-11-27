@@ -59,7 +59,6 @@ function showTab(tabId, btn) {
     if (btn) btn.classList.add('active');
     rafrechiTout();
 }
-
 function ajoutePwodwi() {
     const non = document.getElementById('nonPwodwi').value.trim();
     const kat = document.getElementById('kategoriPwodwi').value;
@@ -121,6 +120,7 @@ function rafrechiEstok() {
         </tr>
     `).join('');
 }
+
 function filtreSelectVann() {
     const searchEl = document.getElementById('searchVann');
     const select = document.getElementById('selectPwodwi');
@@ -197,8 +197,7 @@ function kalkileTotalPanye() {
     if (totEl) totEl.innerText = total;
     return { souTotal, rabe, total };
 }
-
-function valideLavant() {
+    function valideLavant() {
     if (panye.length === 0) {
         alert("Panye a vid! Mete omwen yon atik anvan.");
         return;
@@ -377,5 +376,5 @@ function enpoteDone() {
         alert("Kòd sovgad la pa valid!");
     }
 }
-
 document.addEventListener('DOMContentLoaded', inisyalizeAplikasyon);
+            
